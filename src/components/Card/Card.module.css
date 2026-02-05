@@ -1,0 +1,102 @@
+/* Card Base */
+.card {
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+/* Variants */
+.card--elevated {
+  box-shadow: var(--shadow-md);
+}
+
+.card--outlined {
+  border: 1px solid var(--color-border);
+}
+
+.card--flat {
+  background: var(--color-muted);
+}
+
+/* Clickable */
+.card--clickable {
+  cursor: pointer;
+}
+
+.card--clickable:hover {
+  transform: translateY(-2px);
+}
+
+.card--elevated.card--clickable:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card--outlined.card--clickable:hover {
+  border-color: var(--color-primary-300);
+}
+
+.card--flat.card--clickable:hover {
+  background: var(--color-gray-200);
+}
+
+.card--clickable:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.action {
+  flex-shrink: 0;
+}
+
+/* Body */
+.body {
+  padding: var(--spacing-4);
+  padding-top: 0;
+}
+
+.header + .body {
+  padding-top: 0;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer--left {
+  justify-content: flex-start;
+}
+
+.footer--center {
+  justify-content: center;
+}
+
+.footer--right {
+  justify-content: flex-end;
+}
+
+.footer--space-between {
+  justify-content: space-between;
+}

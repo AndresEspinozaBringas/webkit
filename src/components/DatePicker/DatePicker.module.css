@@ -1,0 +1,129 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.calendar {
+  position: fixed;
+  z-index: 1000;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem;
+  min-width: 300px;
+  max-width: 90vw;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.monthYear {
+  font-weight: 600;
+  font-size: 1rem;
+  flex: 1;
+  text-align: center;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  padding: 0.5rem 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.day {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.day:hover:not(.disabled) {
+  background-color: var(--color-muted);
+}
+
+.day.selected {
+  background-color: var(--color-primary-500);
+  color: white;
+  font-weight: 600;
+}
+
+.day.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.day.otherMonth {
+  opacity: 0.3;
+}
+
+@media (max-width: 640px) {
+  .calendar {
+    min-width: 280px;
+    max-width: 95vw;
+    padding: 0.75rem;
+  }
+
+  .monthYear {
+    font-size: 0.9rem;
+  }
+
+  .day {
+    font-size: 0.8rem;
+    min-height: 2.25rem;
+  }
+
+  .weekday {
+    font-size: 0.7rem;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar {
+    animation: none;
+  }
+}

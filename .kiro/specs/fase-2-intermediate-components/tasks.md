@@ -1,0 +1,464 @@
+# Implementation Plan: Fase 2 Intermediate Components
+
+## Overview
+
+Este plan implementa los 8 componentes intermedios de @oopart.cl/ui-componentes siguiendo los patrones establecidos en Fase 1. Los componentes se implementan en orden de dependencia, comenzando con los hooks compartidos y luego los componentes individuales.
+
+El proyecto usa TypeScript + React 18 + CSS Modules + Vitest + fast-check + Storybook.
+
+## Tasks
+
+- [x] 1. Implementar custom hooks compartidos
+  - [x] 1.1 Crear hook useFocusTrap
+    - Implementar lógica de focus trap para Modal
+    - Manejar Tab y Shift+Tab para ciclar focus
+    - Auto-focus primer elemento focusable
+    - _Requirements: 1.8_
+  - [x] 1.2 Crear hook useScrollLock
+    - Bloquear scroll del body cuando activo
+    - Compensar scrollbar width para evitar layout shift
+    - Restaurar estado original al desactivar
+    - _Requirements: 1.9_
+  - [x] 1.3 Crear hook useClickOutside
+    - Detectar clicks fuera de un elemento ref
+    - Manejar mousedown y touchstart
+    - _Requirements: 1.7_
+  - [x] 1.4 Escribir tests para hooks
+    - Test useFocusTrap con múltiples elementos
+    - Test useScrollLock activa/desactiva
+    - Test useClickOutside detecta clicks externos
+    - _Requirements: 12.1_
+
+- [x] 2. Implementar Modal Component
+  - [x] 2.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Modal`
+    - Crear archivos base
+    - _Requirements: 1.1_
+  - [x] 2.2 Implementar Modal principal
+    - Portal rendering con createPortal
+    - Props: open, onOpenChange, size, closeOnEsc, closeOnOverlayClick, preventScroll
+    - Integrar useFocusTrap, useScrollLock, useClickOutside
+    - Manejar Escape key para cerrar
+    - _Requirements: 1.1, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9_
+  - [x] 2.3 Implementar ModalHeader, ModalBody, ModalFooter
+    - ModalHeader con closeButton prop
+    - ModalFooter con align prop
+    - Context para compartir onOpenChange
+    - _Requirements: 1.2, 1.12, 1.13_
+  - [x] 2.4 Implementar estilos Modal
+    - Overlay con backdrop blur
+    - Sizes: sm, md, lg, xl, full
+    - Animaciones fade + scale
+    - Soporte prefers-reduced-motion
+    - _Requirements: 1.3, 1.10, 1.14_
+  - [x] 2.5 Implementar ARIA attributes
+    - role="dialog", aria-modal="true"
+    - aria-labelledby apuntando a ModalHeader
+    - _Requirements: 1.11_
+  - [x] 2.6 Escribir property tests para Modal
+    - **Property 1: Modal portal rendering**
+    - **Property 4: Modal open/close rendering**
+    - **Property 5: Modal close interactions**
+    - **Property 6: Modal focus trap**
+    - **Property 8: Modal ARIA attributes**
+    - **Validates: Requirements 1.1, 1.4, 1.5, 1.6, 1.7, 1.8, 1.11**
+  - [x] 2.7 Escribir unit tests para Modal
+    - Test rendering con todas las props
+    - Test compound components
+    - Test scroll lock
+    - _Requirements: 12.1, 12.3, 12.4_
+  - [x] 2.8 Crear Storybook stories para Modal
+    - Basic Modal, Sizes, With Form, Confirmation Dialog
+    - Long Content (scroll), Nested Modals
+    - _Requirements: 13.1, 13.5_
+
+- [x] 3. Checkpoint - Modal completo
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 4. Implementar Checkbox Component
+  - [x] 4.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Checkbox`
+    - _Requirements: 2.1_
+  - [x] 4.2 Implementar Checkbox
+    - Estados: checked, unchecked, indeterminate, disabled
+    - Controlled y uncontrolled modes
+    - Custom visual (ocultar input nativo)
+    - Animación de checkmark
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.8_
+  - [x] 4.3 Implementar estilos y ARIA
+    - aria-checked: true/false/mixed
+    - Label asociado con htmlFor
+    - Focus visible indicator
+    - _Requirements: 2.6, 2.7, 2.9_
+  - [x] 4.4 Escribir property tests para Checkbox
+    - **Property 10: Checkbox state rendering**
+    - **Property 11: Checkbox controlled/uncontrolled modes**
+    - **Property 12: Checkbox disabled behavior**
+    - **Validates: Requirements 2.1, 2.2, 2.3, 2.4, 2.5, 2.7**
+  - [x] 4.5 Escribir unit tests para Checkbox
+    - Test toggle on click
+    - Test indeterminate state
+    - Test disabled prevents interaction
+    - _Requirements: 12.1, 12.3_
+  - [x] 4.6 Crear Storybook stories para Checkbox
+    - States, With Label, Group, Indeterminate
+    - _Requirements: 13.1_
+
+- [x] 5. Implementar RadioGroup Component
+  - [x] 5.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Radio`
+    - _Requirements: 3.1_
+  - [x] 5.2 Implementar RadioGroup y Radio
+    - RadioGroup con Context para estado compartido
+    - Props: options, value, defaultValue, onChange, orientation
+    - Single selection behavior
+    - _Requirements: 3.1, 3.2, 3.3, 3.6_
+  - [x] 5.3 Implementar keyboard navigation
+    - Arrow Down/Right: siguiente opción
+    - Arrow Up/Left: opción anterior
+    - Skip disabled options
+    - _Requirements: 3.4, 3.5, 3.10_
+  - [x] 5.4 Implementar estilos y ARIA
+    - role="radiogroup" en container
+    - role="radio", aria-checked en opciones
+    - Animación de selección
+    - _Requirements: 3.7, 3.8, 3.9_
+  - [x] 5.5 Escribir property tests para RadioGroup
+    - **Property 14: RadioGroup options rendering**
+    - **Property 15: RadioGroup selection behavior**
+    - **Property 16: RadioGroup keyboard navigation**
+    - **Property 17: RadioGroup ARIA attributes**
+    - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8, 3.10**
+  - [x] 5.6 Escribir unit tests para RadioGroup
+    - Test single selection
+    - Test keyboard navigation
+    - Test disabled options
+    - _Requirements: 12.1, 12.3_
+  - [x] 5.7 Crear Storybook stories para RadioGroup
+    - Horizontal, Vertical, Disabled Options, Controlled
+    - _Requirements: 13.1_
+
+- [x] 6. Implementar Switch Component
+  - [x] 6.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Switch`
+    - _Requirements: 4.1_
+  - [x] 6.2 Implementar Switch
+    - Toggle slider visual (track + thumb)
+    - Sizes: sm, md, lg
+    - Controlled y uncontrolled modes
+    - _Requirements: 4.1, 4.2, 4.3, 4.4_
+  - [x] 6.3 Implementar estilos y ARIA
+    - role="switch", aria-checked
+    - Sliding animation
+    - Focus visible indicator
+    - _Requirements: 4.5, 4.6, 4.7, 4.8, 4.9_
+  - [x] 6.4 Escribir property tests para Switch
+    - **Property 19: Switch size styling**
+    - **Property 20: Switch toggle behavior**
+    - **Property 21: Switch ARIA attributes**
+    - **Validates: Requirements 4.2, 4.3, 4.4, 4.5, 4.7**
+  - [x] 6.5 Escribir unit tests para Switch
+    - Test toggle on click
+    - Test sizes
+    - Test disabled
+    - _Requirements: 12.1, 12.3_
+  - [x] 6.6 Crear Storybook stories para Switch
+    - Sizes, With Label, Controlled, Disabled
+    - _Requirements: 13.1_
+
+- [x] 7. Checkpoint - Selection components completos
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 8. Implementar Badge Component
+  - [x] 8.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Badge`
+    - _Requirements: 5.1_
+  - [x] 8.2 Implementar Badge
+    - Variants: solid, outline, soft
+    - Colors: primary, secondary, success, warning, error, info, neutral
+    - Sizes: sm, md, lg
+    - Dot badge, max count, removable
+    - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
+  - [x] 8.3 Implementar estilos
+    - CSS Variables para colores
+    - Removable X button
+    - _Requirements: 5.8_
+  - [x] 8.4 Escribir property tests para Badge
+    - **Property 23: Badge styling props**
+    - **Property 25: Badge max count display**
+    - **Property 27: Badge zero visibility**
+    - **Validates: Requirements 5.1, 5.2, 5.3, 5.5, 5.7**
+  - [x] 8.5 Escribir unit tests para Badge
+    - Test variants, colors, sizes
+    - Test dot badge
+    - Test removable
+    - _Requirements: 12.1, 12.2_
+  - [x] 8.6 Crear Storybook stories para Badge
+    - All Variants, Colors, Sizes, Dot, Max Count, Removable
+    - _Requirements: 13.1_
+
+- [ ] 9. Implementar Alert Component
+  - [ ] 9.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Alert`
+    - _Requirements: 6.1_
+  - [ ] 9.2 Implementar Alert con compound pattern
+    - Alert, AlertTitle, AlertDescription
+    - Types: success, warning, error, info
+    - Variants: filled, outlined, soft
+    - _Requirements: 6.1, 6.2, 6.3_
+  - [ ] 9.3 Implementar icons y closable
+    - Auto-icon por type (configurable)
+    - Closable con X button y onClose
+    - _Requirements: 6.4, 6.5, 6.6, 6.7_
+  - [ ] 9.4 Implementar ARIA
+    - role="alert" para error
+    - role="status" para otros tipos
+    - _Requirements: 6.8_
+  - [ ] 9.5 Escribir property tests para Alert
+    - **Property 28: Alert type and variant styling**
+    - **Property 30: Alert icon rendering**
+    - **Property 32: Alert ARIA role**
+    - **Validates: Requirements 6.1, 6.2, 6.4, 6.5, 6.6, 6.8**
+  - [ ] 9.6 Escribir unit tests para Alert
+    - Test types, variants
+    - Test closable
+    - Test compound components
+    - _Requirements: 12.1, 12.4_
+  - [ ] 9.7 Crear Storybook stories para Alert
+    - All Types, Variants, With/Without Title, Closable
+    - _Requirements: 13.1, 13.5_
+
+- [ ] 10. Implementar Toast Component
+  - [ ] 10.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Toast`
+    - _Requirements: 7.1_
+  - [ ] 10.2 Implementar ToastProvider y Context
+    - ToastProvider con position y maxToasts props
+    - Context con toast(), dismiss(), dismissAll()
+    - Estado interno para array de toasts
+    - _Requirements: 7.1, 7.2, 7.5, 7.8_
+  - [ ] 10.3 Implementar useToast hook
+    - Retorna toast, dismiss, dismissAll
+    - toast() genera ID único y agrega al array
+    - _Requirements: 7.2, 7.3_
+  - [ ] 10.4 Implementar Toast individual
+    - Types: success, warning, error, info
+    - Auto-dismiss con duration (default 5000ms)
+    - duration=0 para persistente
+    - Closable button
+    - Action button opcional
+    - _Requirements: 7.4, 7.6, 7.7, 7.9, 7.12_
+  - [ ] 10.5 Implementar ToastContainer
+    - Portal rendering
+    - Posicionamiento por position prop
+    - Stack de toasts con gap
+    - Animaciones slide + fade
+    - _Requirements: 7.10, 7.11_
+  - [ ] 10.6 Implementar cleanup y memory management
+    - Limpiar timers al dismiss
+    - Evitar memory leaks
+    - Soporte prefers-reduced-motion
+    - _Requirements: 7.13, 7.14_
+  - [ ] 10.7 Escribir property tests para Toast
+    - **Property 33: Toast lifecycle management**
+    - **Property 36: Toast max limit**
+    - **Property 39: Toast memory cleanup**
+    - **Validates: Requirements 7.3, 7.6, 7.7, 7.8, 7.9, 7.13**
+  - [ ] 10.8 Escribir unit tests para Toast
+    - Test provider context
+    - Test auto-dismiss
+    - Test manual dismiss
+    - Test maxToasts limit
+    - Test memory cleanup
+    - _Requirements: 12.1, 12.7, 12.8_
+  - [ ] 10.9 Crear Storybook stories para Toast
+    - All Types, Positions, With Action, Multiple Toasts
+    - _Requirements: 13.1_
+
+- [ ] 11. Checkpoint - Feedback components completos
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 12. Implementar Grid Component
+  - [ ] 12.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Grid`
+    - _Requirements: 8.1_
+  - [ ] 12.2 Implementar Grid y GridItem
+    - CSS Grid layout
+    - Props: cols, gap, responsive, autoFill, autoFit
+    - GridItem: colSpan, rowSpan
+    - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8_
+  - [ ] 12.3 Implementar estilos responsive
+    - Media queries para breakpoints
+    - Spacing tokens para gap
+    - _Requirements: 8.3_
+  - [ ] 12.4 Escribir property tests para Grid
+    - **Property 40: Grid columns styling**
+    - **Property 42: Grid auto-fill/auto-fit**
+    - **Property 43: GridItem span styling**
+    - **Validates: Requirements 8.1, 8.4, 8.5, 8.6, 8.7**
+  - [ ] 12.5 Escribir unit tests para Grid
+    - Test columns
+    - Test gap
+    - Test colSpan, rowSpan
+    - _Requirements: 12.1, 12.2_
+  - [ ] 12.6 Crear Storybook stories para Grid
+    - 2/3/4 Columns, Responsive, Spanning Items
+    - _Requirements: 13.1_
+
+- [ ] 13. Implementar Flex/Stack Components
+  - [ ] 13.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Flex`
+    - _Requirements: 9.1_
+  - [ ] 13.2 Implementar Flex
+    - CSS Flexbox layout
+    - Props: direction, justify, align, gap, wrap
+    - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.8_
+  - [ ] 13.3 Implementar Stack
+    - Alias de Flex con direction="column"
+    - Props: spacing (alias de gap)
+    - _Requirements: 9.6, 9.7_
+  - [ ] 13.4 Escribir property tests para Flex/Stack
+    - **Property 44: Flex direction styling**
+    - **Property 45: Flex justify and align styling**
+    - **Property 47: Stack as Flex alias**
+    - **Validates: Requirements 9.1, 9.2, 9.3, 9.6, 9.7**
+  - [ ] 13.5 Escribir unit tests para Flex/Stack
+    - Test direction, justify, align
+    - Test gap, wrap
+    - Test Stack defaults
+    - _Requirements: 12.1, 12.2_
+  - [ ] 13.6 Crear Storybook stories para Flex/Stack
+    - Horizontal, Vertical, Alignment, Spacing
+    - _Requirements: 13.1_
+
+- [ ] 14. Checkpoint - Layout components completos
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 15. Implementar Tabs Component
+  - [ ] 15.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Tabs`
+    - _Requirements: 10.1_
+  - [ ] 15.2 Implementar Tabs con compound pattern
+    - Tabs, TabsList, TabsTrigger, TabsContent
+    - Context para estado compartido
+    - Controlled y uncontrolled modes
+    - _Requirements: 10.1, 10.2_
+  - [ ] 15.3 Implementar variants y orientation
+    - Variants: underline, enclosed, soft
+    - Orientation: horizontal, vertical
+    - _Requirements: 10.3, 10.4_
+  - [ ] 15.4 Implementar keyboard navigation
+    - Arrow Left/Right (horizontal)
+    - Arrow Up/Down (vertical)
+    - Home/End para primera/última tab
+    - _Requirements: 10.6, 10.7, 10.8, 10.9_
+  - [ ] 15.5 Implementar lazy mounting
+    - TabsContent lazy prop
+    - Mount on first activation
+    - _Requirements: 10.10_
+  - [ ] 15.6 Implementar ARIA attributes
+    - role="tablist", role="tab", role="tabpanel"
+    - aria-selected, aria-controls, aria-labelledby
+    - _Requirements: 10.11, 10.12, 10.13_
+  - [ ] 15.7 Escribir property tests para Tabs
+    - **Property 48: Tabs compound composition**
+    - **Property 49: Tabs selection behavior**
+    - **Property 51: Tabs keyboard navigation**
+    - **Property 52: Tabs lazy mounting**
+    - **Property 53: Tabs ARIA attributes**
+    - **Validates: Requirements 10.1, 10.2, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 10.13**
+  - [ ] 15.8 Escribir unit tests para Tabs
+    - Test tab switching
+    - Test keyboard navigation
+    - Test lazy mounting
+    - Test ARIA
+    - _Requirements: 12.1, 12.3, 12.4_
+  - [ ] 15.9 Crear Storybook stories para Tabs
+    - Variants, Orientations, With Icons, Lazy Content
+    - _Requirements: 13.1, 13.5_
+
+- [ ] 16. Implementar Accordion Component
+  - [ ] 16.1 Generar estructura con CLI
+    - Ejecutar `pnpm create:comp Accordion`
+    - _Requirements: 11.1_
+  - [ ] 16.2 Implementar Accordion con compound pattern
+    - Accordion, AccordionItem, AccordionTrigger, AccordionContent
+    - Context para estado compartido
+    - Types: single, multiple
+    - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
+  - [ ] 16.3 Implementar collapsible behavior
+    - collapsible prop para type="single"
+    - Permitir cerrar todos los items
+    - _Requirements: 11.6_
+  - [ ] 16.4 Implementar keyboard navigation
+    - Enter/Space para toggle
+    - Arrow Up/Down para navegar triggers
+    - _Requirements: 11.7, 11.8, 11.9, 11.10_
+  - [ ] 16.5 Implementar animaciones
+    - Chevron icon animado
+    - Height animation en expand/collapse
+    - Soporte prefers-reduced-motion
+    - _Requirements: 11.11, 11.12, 11.15_
+  - [ ] 16.6 Implementar ARIA attributes
+    - aria-expanded, aria-controls en trigger
+    - role="region", aria-labelledby en content
+    - _Requirements: 11.13, 11.14_
+  - [ ] 16.7 Escribir property tests para Accordion
+    - **Property 54: Accordion compound composition**
+    - **Property 55: Accordion type behavior**
+    - **Property 56: Accordion collapsible behavior**
+    - **Property 57: Accordion toggle behavior**
+    - **Property 58: Accordion keyboard navigation**
+    - **Property 59: Accordion ARIA attributes**
+    - **Validates: Requirements 11.1, 11.2, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 11.13, 11.14**
+  - [ ] 16.8 Escribir unit tests para Accordion
+    - Test single vs multiple
+    - Test collapsible
+    - Test keyboard navigation
+    - Test ARIA
+    - _Requirements: 12.1, 12.3, 12.4_
+  - [ ] 16.9 Crear Storybook stories para Accordion
+    - Single, Multiple, Collapsible, With Icons, Nested Content
+    - _Requirements: 13.1, 13.5_
+
+- [ ] 17. Checkpoint - Navigation components completos
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 18. Integration y exports
+  - [x] 18.1 Actualizar src/index.ts con exports
+    - Exportar todos los componentes nuevos
+    - Exportar tipos TypeScript
+    - Exportar hooks (useToast)
+    - _Requirements: 1.2, 7.2_
+  - [x] 18.2 Verificar build
+    - Ejecutar `pnpm build`
+    - Verificar bundle size
+    - Verificar tipos generados
+    - _Requirements: 14.1_
+  - [x] 18.3 Ejecutar suite completa de tests
+    - `pnpm test --coverage`
+    - Verificar >80% cobertura global
+    - _Requirements: 12.1_
+
+- [x] 19. Documentación final
+  - [x] 19.1 Actualizar README.md
+    - Agregar sección Fase 2 components
+    - Documentar uso de ToastProvider
+    - _Requirements: 13.1_
+  - [x] 19.2 Verificar Storybook completo
+    - Todos los componentes visibles
+    - Theme switcher funciona
+    - Dark mode funciona
+    - _Requirements: 13.1, 13.2_
+
+- [x] 20. Final checkpoint - Fase 2 completa
+  - Ensure all tests pass, ask the user if questions arise.
+
+## Notes
+
+- All tasks are required for comprehensive implementation
+- Each task references specific requirements for traceability
+- Checkpoints ensure incremental validation
+- Property tests validate universal correctness properties
+- Unit tests validate specific examples and edge cases
+- Los componentes se pueden implementar en paralelo después de los hooks compartidos

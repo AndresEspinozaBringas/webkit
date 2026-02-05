@@ -1,0 +1,128 @@
+/* Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.container--fullWidth {
+  width: 100%;
+}
+
+/* Label */
+.label {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-foreground);
+  line-height: var(--line-height-normal);
+}
+
+.required {
+  color: var(--color-error-500);
+  margin-left: var(--spacing-1);
+}
+
+/* Input Wrapper */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-foreground);
+  background: var(--color-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4);
+  transition: all var(--transition-base);
+}
+
+.input::placeholder {
+  color: var(--color-muted-foreground);
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--color-gray-400);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 2px var(--color-primary-100);
+}
+
+/* Input with icons */
+.input--withLeftIcon {
+  padding-left: var(--spacing-10);
+}
+
+.input--withRightIcon {
+  padding-right: var(--spacing-10);
+}
+
+/* States */
+.input--error {
+  border-color: var(--color-error-500);
+}
+
+.input--error:focus {
+  border-color: var(--color-error-500);
+  box-shadow: 0 0 0 2px var(--color-error-50);
+}
+
+.input--success {
+  border-color: var(--color-success-500);
+}
+
+.input--success:focus {
+  border-color: var(--color-success-500);
+  box-shadow: 0 0 0 2px var(--color-success-50);
+}
+
+.input--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--color-muted);
+}
+
+/* Icons */
+.iconLeft,
+.iconRight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted-foreground);
+  pointer-events: none;
+}
+
+.iconLeft {
+  left: var(--spacing-3);
+}
+
+.iconRight {
+  right: var(--spacing-3);
+}
+
+/* Helper & Error Text */
+.helperText,
+.errorMessage {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.helperText {
+  color: var(--color-muted-foreground);
+}
+
+.errorMessage {
+  color: var(--color-error-500);
+}

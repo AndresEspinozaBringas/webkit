@@ -1,0 +1,61 @@
+/**
+ * Dark Mode
+ * Sobrescribe colores semánticos de UI para modo oscuro
+ * Compatible con todos los temas (default, fintech, healthcare)
+ */
+
+[data-mode='dark'] {
+  /* ============================================
+     COLORES SEMÁNTICOS DE UI (Dark Mode)
+     ============================================ */
+  --color-background: #0f172a;
+  --color-foreground: #f1f5f9;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #334155;
+  --color-input: #1e293b;
+  --color-ring: var(--color-primary-400);
+
+  /* ============================================
+     AJUSTES DE GRISES PARA DARK MODE
+     ============================================ */
+  --color-gray-50: #1f2937;
+  --color-gray-100: #374151;
+  --color-gray-200: #4b5563;
+  --color-gray-300: #6b7280;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #d1d5db;
+  --color-gray-600: #e5e7eb;
+  --color-gray-700: #f3f4f6;
+  --color-gray-800: #f9fafb;
+  --color-gray-900: #ffffff;
+
+  /* ============================================
+     SOMBRAS AJUSTADAS PARA DARK MODE
+     ============================================ */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+}
+
+/* ============================================
+   VARIANTES ESPECÍFICAS POR TEMA EN DARK MODE
+   (Ajustar tonos primarios/secundarios si es necesario)
+   ============================================ */
+
+[data-theme='default'][data-mode='dark'] {
+  /* Los colores primarios/secundarios se mantienen pero podrían ajustarse aquí */
+  /* Por ejemplo, usar tonos más brillantes en dark mode */
+  --color-primary-500: #60a5fa; /* Un tono más brillante del azul */
+}
+
+[data-theme='fintech'][data-mode='dark'] {
+  --color-primary-500: #34d399; /* Verde más brillante */
+  --color-secondary-500: #fbbf24; /* Naranja más brillante */
+}
+
+[data-theme='healthcare'][data-mode='dark'] {
+  --color-primary-500: #a78bfa; /* Morado más brillante */
+  --color-secondary-500: #f472b6; /* Rosa más brillante */
+}

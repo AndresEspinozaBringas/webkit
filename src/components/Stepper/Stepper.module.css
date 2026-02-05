@@ -1,0 +1,93 @@
+.stepper {
+  display: flex;
+  gap: 1rem;
+}
+
+.stepper.horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.stepper.vertical {
+  flex-direction: column;
+}
+
+.step {
+  flex: 1;
+  position: relative;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.stepButton:hover {
+  background-color: var(--color-muted);
+}
+
+.stepIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  border: 2px solid var(--color-border);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.step.active .stepIcon {
+  background-color: var(--color-primary-500);
+  color: white;
+  border-color: var(--color-primary-500);
+}
+
+.step.completed .stepIcon {
+  background-color: var(--color-success-500);
+  color: white;
+  border-color: var(--color-success-500);
+}
+
+.step.error .stepIcon {
+  background-color: var(--color-error-500);
+  color: white;
+  border-color: var(--color-error-500);
+}
+
+.stepLabel {
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.stepContent {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--color-muted);
+  border-radius: var(--radius-md);
+}
+
+.stepper.vertical .stepContent {
+  margin-left: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepButton,
+  .stepIcon {
+    transition: none;
+  }
+}

@@ -1,0 +1,238 @@
+# Implementation Plan: Fase 1 MVP Components
+
+## Overview
+
+Plan de implementación para los 5 componentes MVP de @oopart.cl/ui-componentes: Button, Input, Card, Typography y Select. Cada componente sigue el patrón establecido con CSS Modules, CSS Variables y TypeScript estricto.
+
+## Tasks
+
+- [x] 1. Setup inicial y dependencias
+  - [x] 1.1 Instalar fast-check para property-based testing
+    - Ejecutar `pnpm add -D fast-check`
+    - _Requirements: 6.1_
+  - [x] 1.2 Verificar estructura de proyecto
+    - Confirmar que `pnpm dev` inicia Storybook
+    - Confirmar que `pnpm test` ejecuta tests
+    - _Requirements: 6.1_
+
+- [x] 2. Implementar Button Component
+  - [x] 2.1 Implementar lógica del componente Button
+    - Actualizar `src/components/Button/Button.tsx` con la API completa
+    - Implementar forwardRef, variantes, tamaños, estados loading/disabled
+    - Agregar soporte para leftIcon, rightIcon, fullWidth
+    - Incluir spinner SVG animado para estado loading
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.9, 1.10_
+  - [x] 2.2 Implementar estilos CSS del Button
+    - Actualizar `src/components/Button/Button.module.css`
+    - Estilos para variantes: primary, secondary, outline, ghost
+    - Estilos para tamaños: sm, md, lg
+    - Estados: disabled, loading, focus-visible
+    - Usar CSS Variables exclusivamente
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.6_
+  - [x] 2.3 Escribir property tests para Button
+    - **Property 1: Button CSS class application**
+    - **Property 2: Button non-interactive states prevent clicks**
+    - **Property 3: Button icon rendering**
+    - **Property 4: Button ARIA attributes**
+    - **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5, 1.9, 1.11, 1.12**
+  - [x] 2.4 Escribir unit tests para Button
+    - Tests de rendering, interacciones, estados
+    - Cobertura mínima 80%
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [x] 2.5 Crear Storybook stories para Button
+    - Stories: Primary, Secondary, Outline, Ghost, Sizes, WithIcons, Loading, Disabled, FullWidth
+    - Configurar controles interactivos
+    - _Requirements: 7.1, 7.2, 7.3, 7.4_
+
+- [x] 3. Checkpoint - Validar Button
+  - Ejecutar `pnpm test` y verificar que todos los tests pasan
+  - Ejecutar `pnpm lint` y `pnpm typecheck` sin errores
+  - Verificar Button en Storybook con theme switcher
+
+- [x] 4. Implementar Input Component
+  - [x] 4.1 Generar estructura del componente Input
+    - Ejecutar `pnpm create:comp Input`
+    - _Requirements: 8.1_
+  - [x] 4.2 Implementar lógica del componente Input
+    - Crear `src/components/Input/Input.tsx` con la API completa
+    - Implementar forwardRef, tipos, estados error/success/disabled
+    - Agregar label, helperText, errorMessage, iconos
+    - Usar useId() para generar IDs únicos
+    - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12_
+  - [x] 4.3 Implementar estilos CSS del Input
+    - Crear `src/components/Input/Input.module.css`
+    - Estilos para estados: default, error, success, disabled
+    - Posicionamiento de iconos
+    - Focus states con CSS Variables
+    - _Requirements: 2.2, 2.6, 2.7_
+  - [x] 4.4 Escribir property tests para Input
+    - **Property 5: Input type attribute**
+    - **Property 6: Input state styling**
+    - **Property 7: Input text content rendering**
+    - **Property 8: Input controlled and uncontrolled modes**
+    - **Property 9: Input ARIA attributes**
+    - **Validates: Requirements 2.1, 2.2, 2.3, 2.5, 2.6, 2.7, 2.9, 2.10, 2.11**
+  - [x] 4.5 Escribir unit tests para Input
+    - Tests de tipos, estados, ARIA, interacciones
+    - Cobertura mínima 80%
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [x] 4.6 Crear Storybook stories para Input
+    - Stories: AllTypes, WithLabel, WithHelperText, ErrorState, SuccessState, WithIcons, Disabled
+    - _Requirements: 7.1, 7.2, 7.3, 7.4_
+  - [x] 4.7 Exportar Input en index.ts
+    - Agregar exports en `src/index.ts`
+    - _Requirements: 8.1_
+
+- [x] 5. Checkpoint - Validar Input
+  - Ejecutar tests y verificar cobertura
+  - Verificar Input en Storybook
+
+- [x] 6. Implementar Card Component
+  - [x] 6.1 Generar estructura del componente Card
+    - Ejecutar `pnpm create:comp Card`
+    - _Requirements: 8.1_
+  - [x] 6.2 Implementar Card y sub-componentes
+    - Crear Card, CardHeader, CardBody, CardFooter en `src/components/Card/Card.tsx`
+    - Implementar variantes: elevated, outlined, flat
+    - Agregar soporte clickable con onClick
+    - CardHeader con avatar y action props
+    - CardFooter con align prop
+    - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8_
+  - [x] 6.3 Implementar estilos CSS del Card
+    - Crear `src/components/Card/Card.module.css`
+    - Estilos para variantes con shadows y borders
+    - Hover states para clickable
+    - Estilos para sub-componentes
+    - _Requirements: 3.2, 3.6, 3.7_
+  - [x] 6.4 Escribir property tests para Card
+    - **Property 10: Card composition**
+    - **Property 11: Card variant styling**
+    - **Property 12: Card clickable behavior**
+    - **Property 13: Card sub-component props**
+    - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5**
+  - [x] 6.5 Escribir unit tests para Card
+    - Tests de composición, variantes, clickable
+    - Cobertura mínima 80%
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [x] 6.6 Crear Storybook stories para Card
+    - Stories: Elevated, Outlined, Flat, WithImage, WithActions, Clickable, ComplexComposition
+    - _Requirements: 7.1, 7.2, 7.3, 7.4_
+  - [x] 6.7 Exportar Card en index.ts
+    - Agregar exports de Card y sub-componentes
+    - _Requirements: 8.1_
+
+- [x] 7. Checkpoint - Validar Card
+  - Ejecutar tests y verificar cobertura
+  - Verificar Card en Storybook
+
+- [x] 8. Implementar Typography Component
+  - [x] 8.1 Generar estructura del componente Typography
+    - Ejecutar `pnpm create:comp Typography`
+    - _Requirements: 8.1_
+  - [x] 8.2 Implementar Heading, Text y Label
+    - Crear componentes en `src/components/Typography/Typography.tsx`
+    - Heading: renderizar h1-h6 según level, size visual independiente
+    - Text: soporte para as prop (p, span, div)
+    - Label: htmlFor y required indicator
+    - Props comunes: size, weight, color, align
+    - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8_
+  - [x] 8.3 Implementar estilos CSS de Typography
+    - Crear `src/components/Typography/Typography.module.css`
+    - Escalas de tamaño para Heading y Text
+    - Pesos de fuente
+    - Colores semánticos
+    - Alineaciones
+    - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.9_
+  - [x] 8.4 Escribir property tests para Typography
+    - **Property 14: Heading semantic rendering**
+    - **Property 15: Typography styling props**
+    - **Property 16: Label props**
+    - **Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8**
+  - [x] 8.5 Escribir unit tests para Typography
+    - Tests de elementos semánticos, estilos, Label
+    - Cobertura mínima 75%
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [x] 8.6 Crear Storybook stories para Typography
+    - Stories: HeadingLevels, TextSizes, Weights, Colors, Alignment, LabelRequired
+    - _Requirements: 7.1, 7.2, 7.3, 7.4_
+  - [x] 8.7 Exportar Typography en index.ts
+    - Agregar exports de Heading, Text, Label
+    - _Requirements: 8.1_
+
+- [x] 9. Checkpoint - Validar Typography
+  - Ejecutar tests y verificar cobertura
+  - Verificar Typography en Storybook
+
+- [x] 10. Implementar Select Component
+  - [x] 10.1 Generar estructura del componente Select
+    - Ejecutar `pnpm create:comp Select`
+    - _Requirements: 8.1_
+  - [x] 10.2 Implementar lógica del componente Select
+    - Crear `src/components/Select/Select.tsx` con la API completa
+    - Implementar useState para isOpen y highlightedIndex
+    - Implementar useRef para click outside detection
+    - Crear Portal para dropdown
+    - Implementar keyboard navigation (Arrow Up/Down, Enter, Escape)
+    - Estados: error, disabled
+    - Props: label, placeholder, helperText, errorMessage, clearable
+    - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10_
+  - [x] 10.3 Implementar estilos CSS del Select
+    - Crear `src/components/Select/Select.module.css`
+    - Estilos para trigger (similar a Input)
+    - Estilos para dropdown con z-index y shadow
+    - Estilos para options (hover, selected, disabled)
+    - Animaciones de apertura/cierre
+    - _Requirements: 5.8, 5.12_
+  - [x] 10.4 Escribir property tests para Select
+    - **Property 17: Select options rendering**
+    - **Property 18: Select controlled and uncontrolled modes**
+    - **Property 19: Select open/close behavior**
+    - **Property 20: Select keyboard navigation**
+    - **Property 21: Select state props**
+    - **Property 22: Select ARIA attributes**
+    - **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.11**
+  - [x] 10.5 Escribir unit tests para Select
+    - Tests de apertura/cierre, selección, keyboard, ARIA
+    - Cobertura mínima 80%
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [x] 10.6 Crear Storybook stories para Select
+    - Stories: Basic, WithIcons, Disabled, ErrorState, Clearable, ManyOptions
+    - _Requirements: 7.1, 7.2, 7.3, 7.4_
+  - [x] 10.7 Exportar Select en index.ts
+    - Agregar exports de Select y SelectOption type
+    - _Requirements: 8.1_
+
+- [x] 11. Checkpoint - Validar Select
+  - [x] Ejecutar tests y verificar cobertura
+  - [x] Verificar Select en Storybook
+
+- [x] 12. Validación final y documentación
+  - [x] 12.1 Ejecutar suite completa de tests
+    - `pnpm test --run --coverage`
+    - Verificar cobertura >80% en todos los componentes
+    - _Requirements: 6.1_
+  - [x] 12.2 Verificar build y tipos
+    - `pnpm build`
+    - `pnpm typecheck`
+    - `pnpm lint`
+    - _Requirements: 8.4_
+  - [x] 12.3 Actualizar exports en index.ts
+    - Verificar que todos los componentes y tipos están exportados
+    - _Requirements: 8.1_
+  - [x] 12.4 Verificar Storybook completo
+    - Revisar todas las stories
+    - Probar theme switcher en todos los componentes
+    - Probar dark mode
+    - _Requirements: 7.1, 7.2_
+
+- [x] 13. Checkpoint final
+  - [x] Asegurar que todos los tests pasan
+  - [x] Verificar que no hay errores de TypeScript ni ESLint
+  - [x] Confirmar que Storybook muestra todos los componentes correctamente
+
+## Notes
+
+- Todas las tareas son requeridas para cobertura completa desde el inicio
+- Cada componente debe usar exclusivamente CSS Variables del sistema de theming
+- Los property tests usan fast-check con mínimo 100 iteraciones
+- El CLI `pnpm create:comp` genera la estructura base de cada componente

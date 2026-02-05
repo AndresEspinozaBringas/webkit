@@ -1,0 +1,25 @@
+import { ThemeContextValue } from './types';
+
+/**
+ * Hook para acceder al contexto de theming
+ *
+ * @throws Error si se usa fuera de ThemeProvider
+ *
+ * @example
+ * ```tsx
+ * function MyComponent() {
+ *   const { theme, mode, setTheme, toggleMode } = useTheme();
+ *
+ *   return (
+ *     <div>
+ *       <p>Tema actual: {theme}</p>
+ *       <p>Modo: {mode}</p>
+ *       <button onClick={() => setTheme('fintech')}>Cambiar a Fintech</button>
+ *       <button onClick={toggleMode}>Toggle Dark Mode</button>
+ *     </div>
+ *   );
+ * }
+ * ```
+ */
+export declare function useTheme(): ThemeContextValue;
+//# sourceMappingURL=useTheme.d.ts.map

@@ -1,0 +1,111 @@
+/* ============================================================================
+   Flex Stories Styles
+   ============================================================================ */
+
+.demoItem {
+  background: var(--color-primary-50, #f0f4ff);
+  border: 2px solid var(--color-primary-200, #d0deff);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: var(--spacing-4, 1rem);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-primary-700, #1e40af);
+  flex-shrink: 0;
+}
+
+.demoItemSmall {
+  composes: demoItem;
+  font-size: 0.75rem;
+  min-height: 40px;
+}
+
+.demoItemLarge {
+  composes: demoItem;
+  font-size: 1.5rem;
+  min-height: 100px;
+}
+
+.demoItemTall {
+  composes: demoItem;
+  min-height: 120px;
+}
+
+.container {
+  min-height: 120px;
+  border: 1px dashed var(--color-gray-300, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: var(--spacing-4, 1rem);
+}
+
+.containerTall {
+  composes: container;
+  min-height: 200px;
+}
+
+.gapContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8, 2rem);
+}
+
+.gapContainer > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4, 1rem);
+}
+
+.gapContainer h3 {
+  margin: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-gray-700, #374151);
+}
+
+.wrapContainer {
+  border: 1px dashed var(--color-gray-300, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: var(--spacing-4, 1rem);
+  max-width: 400px;
+}
+
+.wrapItem {
+  flex: 0 0 auto;
+  width: 120px;
+}
+
+.noWrapContainer {
+  border: 1px dashed var(--color-gray-300, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+  padding: var(--spacing-4, 1rem);
+  overflow-x: auto;
+}
+
+.noWrapItem {
+  flex: 0 0 auto;
+  width: 120px;
+}
+
+.header {
+  width: 100%;
+}
+
+.sidebar {
+  flex: 0 0 200px;
+}
+
+.content {
+  flex: 1;
+}
+
+.footer {
+  width: 100%;
+}
+
+.centeredContainer {
+  min-height: 300px;
+  border: 1px dashed var(--color-gray-300, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+}

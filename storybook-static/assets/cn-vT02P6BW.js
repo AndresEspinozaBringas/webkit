@@ -1,0 +1,1 @@
+function o(...t){const s=[];for(const n of t)if(n){if(typeof n=="string"||typeof n=="number")s.push(String(n));else if(Array.isArray(n)){const e=o(...n);e&&s.push(e)}else if(typeof n=="object")for(const e in n)n[e]&&s.push(e)}return s.join(" ")}export{o as c};

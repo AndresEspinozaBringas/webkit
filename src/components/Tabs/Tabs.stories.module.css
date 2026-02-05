@@ -1,0 +1,46 @@
+/* ============================================================================
+   Tabs Stories Styles
+   ============================================================================ */
+
+.content {
+  padding: var(--spacing-4, 1rem);
+  background: var(--color-gray-50, #f9fafb);
+  border-radius: var(--radius-md, 0.5rem);
+  margin-top: var(--spacing-4, 1rem);
+}
+
+.content h3 {
+  margin-top: 0;
+  margin-bottom: var(--spacing-2, 0.5rem);
+  font-size: var(--font-size-lg, 1.125rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-gray-900, #111827);
+}
+
+.content p {
+  margin: 0 0 var(--spacing-2, 0.5rem) 0;
+  color: var(--color-gray-700, #374151);
+  line-height: 1.5;
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+.verticalList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2, 0.5rem);
+  margin-bottom: var(--spacing-4, 1rem);
+}
+
+.controlInfo {
+  padding: var(--spacing-3, 0.75rem);
+  background: var(--color-blue-50, #eff6ff);
+  border: 1px solid var(--color-blue-200, #bfdbfe);
+  border-radius: var(--radius-md, 0.5rem);
+  margin-bottom: var(--spacing-4, 1rem);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-blue-700, #1e40af);
+}

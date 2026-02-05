@@ -1,0 +1,94 @@
+/* ============================================================================
+   Tabs Component Styles
+   ============================================================================ */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.tabs.vertical {
+  flex-direction: row;
+}
+
+.list {
+  display: flex;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+}
+
+.vertical .list {
+  flex-direction: column;
+  border-bottom: none;
+  border-right: 1px solid var(--color-border, #e5e7eb);
+}
+
+/* Trigger */
+.trigger {
+  padding: var(--spacing-3, 0.75rem) var(--spacing-4, 1rem);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-text-muted, #6b7280);
+  transition: color var(--duration-fast, 150ms) var(--ease-in-out, ease-in-out);
+  position: relative;
+}
+
+.trigger:hover:not(.disabled) {
+  color: var(--color-text, #111827);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-focus, #3b82f6);
+  outline-offset: -2px;
+}
+
+.trigger.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Underline variant */
+.trigger.underline {
+  border-bottom: 2px solid transparent;
+}
+
+.trigger.underline.active {
+  color: var(--color-primary, #3b82f6);
+  border-bottom-color: var(--color-primary, #3b82f6);
+}
+
+/* Enclosed variant */
+.trigger.enclosed {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md, 0.375rem) var(--radius-md, 0.375rem) 0 0;
+}
+
+.trigger.enclosed.active {
+  background-color: var(--color-surface, #ffffff);
+  border-color: var(--color-border, #e5e7eb);
+  color: var(--color-text, #111827);
+}
+
+/* Soft variant */
+.trigger.soft {
+  border-radius: var(--radius-md, 0.375rem);
+}
+
+.trigger.soft.active {
+  background-color: var(--color-primary-soft, rgba(59, 130, 246, 0.1));
+  color: var(--color-primary, #3b82f6);
+}
+
+/* Content */
+.content {
+  padding: var(--spacing-4, 1rem);
+}

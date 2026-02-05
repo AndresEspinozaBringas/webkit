@@ -1,5 +1,5 @@
 {
-  "name": "@oopart.cl/ui-componentes",
+  "name": "@oopart/ui-componentes",
   "version": "1.0.0",
   "description": "Sistema de componentes UI reutilizables con soporte multi-tema",
   "type": "module",
@@ -68,7 +68,8 @@
     "vitest": "^1.1.0"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
   },
   "repository": {
     "type": "git",

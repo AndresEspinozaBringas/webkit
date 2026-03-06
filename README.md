@@ -24,19 +24,28 @@ Sistema de componentes UI reutilizables con soporte multi-tema para React + Type
 - Node.js 18+
 - pnpm 8+
 
-### Instalación rápida
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/AndresEspinozaBringas/webkit.git
+cd webkit
+```
+
+### Instalar dependencias
+
+```bash
+pnpm install
+```
+
+### Instalar la librería como dependencia
 
 ```bash
 # 1. Configurar acceso a GitHub Packages
-echo "@oopart.cl:registry=https://npm.pkg.github.com" >> .npmrc
+echo "@oopart:registry=https://npm.pkg.github.com" >> .npmrc
 
 # 2. Instalar la librería
-pnpm add @oopart.cl/ui-componentes
+pnpm add @oopart/ui-componentes
 ```
-
-**Guías detalladas:**
-- [Setup en Mac](./docs/SETUP-MAC.md)
-- [Setup en Windows](./docs/SETUP-WINDOWS.md)
 
 ## 🚀 Uso básico
 
@@ -176,41 +185,74 @@ Ver [Guía completa de Theming](./docs/THEMING.md)
 
 ## 🛠️ Desarrollo
 
+### Ejecutar Storybook (Desarrollo)
+
 ```bash
-# Instalar dependencias
-pnpm install
-
-# Storybook en desarrollo
 pnpm dev
+```
 
-# Build de la librería
+Storybook se abrirá en `http://localhost:6006`
+
+### Build de la librería
+
+```bash
 pnpm build
+```
 
-# Tests
-pnpm test
+Genera los archivos compilados en la carpeta `dist/`
 
-# Linting
+### Tests
+
+```bash
+# Ejecutar tests una sola vez
+pnpm test -- --run
+
+# Tests con UI interactiva
+pnpm test:ui
+
+# Coverage
+pnpm test:coverage
+```
+
+### Linting y Formato
+
+```bash
+# Verificar linting
 pnpm lint
 
-# Generar nuevo componente
+# Arreglar errores de linting
+pnpm lint:fix
+
+# Formatear código
+pnpm format
+
+# Verificar formato
+pnpm format:check
+```
+
+### Type checking
+
+```bash
+pnpm typecheck
+```
+
+### Generar nuevo componente
+
+```bash
 pnpm create:comp ComponentName
 ```
+
+Esto crea automáticamente la estructura del componente con archivos de test, stories y estilos.
 
 ## 📖 Documentación
 
 - [Guía de contribución](./CONTRIBUTING.md)
+- [Changelog](./CHANGELOG.md)
+- [Guía de migración](./MIGRATION.md)
 - [Theming](./docs/THEMING.md)
-- [Storybook](http://localhost:6006) (después de `pnpm dev`)
-
-## 🤝 Contribuir
-
-Lee nuestra [Guía de Contribución](./CONTRIBUTING.md) para más detalles.
-
-## 📄 Licencia
-
-MIT © oopart.cl
+- [Storybook local](http://localhost:6006) (después de ejecutar `pnpm dev`)
 
 ## 🔗 Links
 
-- [GitHub Repository](https://github.com/TU_USUARIO/ui-kit)
-- [GitHub Packages](https://github.com/TU_USUARIO/ui-kit/packages)
+- [GitHub Repository](https://github.com/AndresEspinozaBringas/webkit)
+- [GitHub Packages](https://github.com/AndresEspinozaBringas/webkit/packages)
